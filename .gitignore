@@ -4,3 +4,7 @@ node_modules/
 .DS_Store
 npm-debug.log*
 *.log
+
+# local test artifacts
+.playwright-mcp/
+widget-working.png
