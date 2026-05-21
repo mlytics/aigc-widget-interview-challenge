@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo Article — AIGC Widget Interview</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      line-height: 1.7;
+      color: #1a1a1a;
+    }
+    header { border-bottom: 1px solid #eee; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .meta { color: #888; font-size: 13px; }
+    article p { margin: 0 0 16px; }
+    #aigc-widget {
+      margin-top: 40px;
+      padding: 20px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      min-height: 80px;
+    }
+    #aigc-widget:empty::before {
+      content: '↑ Widget will render here. Implement public/widget.js to make it work.';
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>台灣 CDN 市場 2026 上半年回顧：邊緣運算需求大爆發</h1>
+    <div class="meta">科技中心 / 2026-05-15</div>
+  </header>
+
+  <article data-aigc-article>
+    <p>2026 年上半年，台灣 CDN（內容傳遞網路）市場呈現結構性轉變。隨著 AI 應用普及，傳統靜態內容加速的需求逐漸被邊緣運算（edge computing）取代，CDN 業者紛紛從「快取頻寬」轉向「邊緣推論」服務。</p>
+
+    <p>根據資策會產業情報研究所（MIC）統計，2026 年 Q1 台灣企業在 CDN 與邊緣運算上的合計支出年增 42%，其中邊緣 AI 推論服務占比首度突破 30%。主因是電商與媒體業者導入個人化推薦、即時翻譯、與 AI 客服等場景，傳統中央化推論的延遲已無法滿足使用者體驗。</p>
+
+    <p>多 CDN 架構（Multi-CDN）成為大型網站的標準配置。透過同時整合多家 CDN 業者並動態切換，企業可以在區域故障或單一供應商效能下降時自動 failover，將服務中斷時間從分鐘級壓到秒級。中東地緣衝突在 2026 年 3 月導致部分國際海纜中斷時，採用多 CDN 架構的台灣電商業者幾乎沒有感受到衝擊。</p>
+
+    <p>業者觀察，下半年的競爭焦點將從「節點數量」轉向「智慧調度演算法」。誰能在毫秒內判斷該把流量導向哪家 CDN、哪個節點、要不要走 P2P 分流，誰就能在這波 AI 流量浪潮中勝出。</p>
+  </article>
+
+  <!-- Widget mount point -->
+  <div id="aigc-widget"></div>
+
+  <!-- The widget script — implement public/widget.js -->
+  <script src="/widget.js" defer></script>
+</body>
+</html>
