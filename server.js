@@ -18,7 +18,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-const Anthropic = require('@anthropic-ai/sdk').default;
+const { generateQuestions, generateAnswer } = require('./lib/llm');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,40 +30,39 @@ app.use(express.json({ limit: '1mb' })); // article bodies can be a few KB
 // --- static files (demo-article.html, widget.js) ---
 app.use(express.static(path.join(__dirname, 'public')));
 
-// --- Anthropic client (lazy: only fails if you actually call it without a key) ---
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
+// LLM provider lives in ./lib/llm (Gemini via REST — see that file for why).
 
-// ============================================================
-// TODO #1:  POST /api/questions
-// ------------------------------------------------------------
-// Input:   { content: "<article text>" }
-// Output:  { questions: ["...", "...", "..."] }
-//
-// Hints:
-//  - Use anthropic.messages.create({ model, max_tokens, messages: [...] })
-//  - Think about how to make the LLM return parseable JSON reliably
-//  - What happens when the LLM ignores your format instructions?
-// ============================================================
+// POST /api/questions  { content } -> { questions: [3] }
 app.post('/api/questions', async (req, res) => {
-  // YOUR CODE HERE
-  res.status(501).json({ error: 'not implemented' });
+  const { content } = req.body || {};
+  if (typeof content !== 'string' || content.trim().length < 20) {
+    return res.status(400).json({ error: 'content is required (min 20 chars)' });
+  }
+  try {
+    const questions = await generateQuestions(content);
+    res.json({ questions });
+  } catch (err) {
+    console.error('[questions]', err.message);
+    res.status(502).json({ error: 'failed to generate questions' });
+  }
 });
 
-// ============================================================
-// TODO #2:  POST /api/answer
-// ------------------------------------------------------------
-// Input:   { question: "...", content: "<article text>" }
-// Output:  { answer: "..." }
-//
-// Hints:
-//  - The LLM needs the article as context, not just the question
-//  - Decide: plain text answer? markdown? streaming?
-// ============================================================
+// POST /api/answer  { question, content } -> { answer }
 app.post('/api/answer', async (req, res) => {
-  // YOUR CODE HERE
-  res.status(501).json({ error: 'not implemented' });
+  const { question, content } = req.body || {};
+  if (typeof question !== 'string' || !question.trim()) {
+    return res.status(400).json({ error: 'question is required' });
+  }
+  if (typeof content !== 'string' || !content.trim()) {
+    return res.status(400).json({ error: 'content is required' });
+  }
+  try {
+    const answer = await generateAnswer(question, content);
+    res.json({ answer });
+  } catch (err) {
+    console.error('[answer]', err.message);
+    res.status(502).json({ error: 'failed to generate answer' });
+  }
 });
 
 // --- health check ---
